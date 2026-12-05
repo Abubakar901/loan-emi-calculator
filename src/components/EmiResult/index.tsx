@@ -22,8 +22,6 @@ const EmiResult = () => {
     ? Math.round((principalPaise / result.totalPayment) * 100)
     : 0;
 
-  const interestShare = result ? 100 - principalShare : 0;
-
   return (
     <Card className="rounded-2xl bg-primary p-5 text-card sm:px-7 sm:py-6 lg:col-span-2">
       {/* Header */}
