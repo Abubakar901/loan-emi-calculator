@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-background: #f5f7f5;
+  --color-foreground: #1b2925;
+  --color-card: #ffffff;
+  --color-primary: #173e32;
+  --color-muted: #edf2ef;
+  --color-muted-foreground: #687970;
+  --color-border: #e0e8e2;
+  --color-accent: #bdd8a3;
+  --color-brand: #78a865;
+  --color-destructive: #9b3e35;
+  --font-sans: 'Geist', 'Geist Fallback', sans-serif;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
