@@ -1,75 +1,115 @@
-# React + TypeScript + Vite
+# Loan EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive loan EMI calculator built with React and TypeScript.
+Calculate monthly loan payments, understand total interest costs, and
+explore a month-by-month repayment schedule.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[View the deployed Loan EMI
+Calculator](https://your-deployed-url.example.com)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+-   Enter the principal amount using a number input or range slider.
+-   Adjust the annual interest rate.
+-   Select the loan duration in months.
+-   Validate inputs before calculating results.
+-   View the estimated monthly EMI.
+-   See the principal amount, total interest, and total repayment.
+-   Explore a month-by-month repayment schedule.
+-   Use the calculator on different screen sizes.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+-   React
+-   TypeScript
+-   Vite
+-   Tailwind CSS
+-   Lucide React
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Prerequisites
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+-   Node.js
+-   npm
 
-```
+### Installation
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+1.  Clone the repository:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+    ``` bash
+    git clone YOUR_REPOSITORY_URL
+    ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2.  Navigate to the project directory:
 
-```
+    ``` bash
+    cd loan-emi-calculator
+    ```
+
+3.  Install dependencies:
+
+    ``` bash
+    npm install
+    ```
+
+4.  Start the development server:
+
+    ``` bash
+    npm run dev
+    ```
+
+5.  Open the local URL shown in your terminal.
+
+## Input Validation
+
+  Input                    Minimum      Maximum
+  ---------------------- --------- ------------
+  Principal amount          ₹1,000    ₹10 crore
+  Annual interest rate          0%          50%
+  Loan duration            1 month   360 months
+
+The calculator performs calculations only when all three inputs are
+valid.
+
+## EMI Formula
+
+The calculator uses the standard reducing-balance EMI formula:
+
+\[ EMI = `\frac{P \times r \times (1+r)^n}{(1+r)^n-1}`{=tex} \]
+
+Where:
+
+-   **P** is the principal loan amount.
+-   **r** is the monthly interest rate (annual interest rate divided by
+    12 and 100).
+-   **n** is the total number of monthly installments.
+
+For a 0% interest rate, the EMI is calculated by dividing the principal
+amount by the loan duration.
+
+## Repayment Schedule
+
+The repayment schedule uses the reducing-balance method. Each monthly
+payment is divided into:
+
+-   **Principal:** The portion that reduces the outstanding loan
+    balance.
+-   **Interest:** The interest charged on the remaining balance.
+-   **Remaining balance:** The loan amount left after each payment.
+
+The final payment may differ slightly due to rounding.
+
+## Notes
+
+-   Results are estimates for informational purposes.
+-   Actual repayments may vary depending on lender policies, processing
+    fees, additional charges, and rounding methods.
+-   This calculator does not connect to any bank or financial
+    institution.
+
+## License
+
+This project is available for learning and demonstration purposes.
