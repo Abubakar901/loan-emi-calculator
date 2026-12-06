@@ -1,16 +1,13 @@
-import './App.css'
-
-import EmiCalculator from "@/components/EmiCalculator";
-
+import "./App.css";
+import EmiCalculator from "@/components//EmiCalculator";
 import { EmiProvider } from "@/context/EmiContext";
 
 function App() {
-
   return (
-     <EmiProvider>
+    <EmiProvider>
       <EmiCalculator />
     </EmiProvider>
-  )
+  );
 }
 
-export default App
+export default App;

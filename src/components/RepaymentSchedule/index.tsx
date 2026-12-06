@@ -1,8 +1,6 @@
 
 import { IndianRupee } from "lucide-react";
-
 import { Card } from "@/components/ui/card";
-
 import { useEmi } from "@/context/EmiContext";
 
 const money = (paise: number) =>
@@ -10,7 +8,6 @@ const money = (paise: number) =>
     style: "currency",
     currency: "INR",
     minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
   });
 
 const RepaymentSchedule = () => {
@@ -18,8 +15,8 @@ const RepaymentSchedule = () => {
 
   return (
     <Card
-      className="mt-5 scroll-mt-5 rounded-2xl border border-border bg-card p-5 text-foreground sm:px-7 sm:pt-6 sm:pb-5"
-    >
+  className="w-full min-w-0 rounded-2xl border border-border bg-card p-5 text-foreground sm:px-7 sm:pt-6 sm:pb-5"
+>
       {/* Header */}
       <div className="mb-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
@@ -37,7 +34,6 @@ const RepaymentSchedule = () => {
         </div>
 
         <span className="flex items-center gap-2 rounded-full bg-muted px-3 py-2 text-xs font-bold whitespace-nowrap text-primary">
-          <IndianRupee size={14} />
           {result
             ? `${result.rows.length} monthly payments`
             : "Enter loan details"}
@@ -78,10 +74,7 @@ const RepaymentSchedule = () => {
 
               <tbody>
                 {result.rows.map((row: any) => (
-                  <tr
-                    key={row.month}
-                    className="last:[&>*]:border-b-0"
-                  >
+                  <tr className="last:[&>*]:border-b-0" key={row.month}>
                     <th
                       scope="row"
                       className="border-b border-border px-4 py-3 text-left font-semibold text-muted-foreground"
@@ -111,8 +104,8 @@ const RepaymentSchedule = () => {
           </div>
 
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Estimated on a reducing balance with monthly interest.
-            The final payment may differ slightly due to rounding.
+            Estimated on a reducing balance with monthly interest. The final
+            payment may differ slightly due to rounding.
           </p>
         </>
       ) : (

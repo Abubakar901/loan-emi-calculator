@@ -1,51 +1,36 @@
-
-import { Calculator } from "lucide-react";
-
-import LoanDetails from "@/components/LoanDetails";
 import EmiResult from "@/components/EmiResult";
-import RepaymentSchedule from "@/components/RepaymentSchedule";
+import LoanDetails from "@/components/LoanDetails";
+import RepaymentSchedule from "../RepaymentSchedule";
 
-const EmiCalculator = () => {
+const EMiCalculator = () => {
   return (
-    <section
-      id="emi-calculator"
-      className="scroll-mt-5"
+    <main
       aria-labelledby="emi-heading"
+      className="grid gap-6 mx-auto max-w-7xl px-5 py-11 sm:px-7 sm:pt-16 sm:pb-14 "
     >
-      {/* Page heading */}
-      <div className="mb-5 flex items-center justify-between">
-        <div>
-          <p className="mb-2.5 text-xs font-bold tracking-widest text-muted-foreground">
-            PLAN AHEAD
-          </p>
+      <section className="flex flex-col gap-2" aria-labelledby="emi-heading">
+        <h4 className="text-xs font-bold tracking-widest text-muted-foreground uppercase">
+          Plan Ahead
+        </h4>
+        <h1
+          id="emi-heading"
+          className="text-2xl leading-tight font-semibold tracking-tight"
+        >
+          EMI Calculator
+        </h1>
+        <p className="text-sm text-muted-foreground font-medium">
+          See what your loan could cost, month by month.
+        </p>
+      </section>
 
-          <h2
-            className="text-2xl leading-tight font-semibold tracking-tight"
-            id="emi-heading"
-          >
-            EMI calculator
-          </h2>
-
-          <p className="mt-1 text-sm text-muted-foreground">
-            See what your loan could cost, month by month.
-          </p>
-        </div>
-
-        <span className="flex size-10 items-center justify-center rounded-xl border border-border bg-card text-primary">
-          <Calculator size={20} />
-        </span>
-      </div>
-
-      {/* Left and right components */}
-      <div className="grid gap-5 lg:grid-cols-5">
+      <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <LoanDetails />
         <EmiResult />
-      </div>
+      </section>
 
-      {/* Repayment table */}
       <RepaymentSchedule />
-    </section>
+    </main>
   );
 };
 
-export default EmiCalculator;
+export default EMiCalculator;
