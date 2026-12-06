@@ -1,5 +1,3 @@
-
-import { IndianRupee } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useEmi } from "@/context/EmiContext";
 
